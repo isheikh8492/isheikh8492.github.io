@@ -15,6 +15,9 @@ The explicit course directions say not to put reflections in the public portfoli
 1. DSO Daddy: international-student-assistant.html. Its HTML and PDF brief mirror the applicable public template fields.
 2. AI Milestones: 2013–2019: ai-milestones-2013-2019.html, with the complete adapted content at ai-milestones-excerpt.html.
 
+3. Choosing Between Machine Learning and Deep Learning: machine-learning-vs-deep-learning.html.
+4. Leading Change: Leadership Readiness for AI/ML Adoption: leading-change.html, with the two-page PDF brief and original group report available from its resource card. The private Brightspace reflection is excluded.
+
 The five-artifact requirement applies by the end of the course; only completed coursework is listed.
 
 ## Maintenance
