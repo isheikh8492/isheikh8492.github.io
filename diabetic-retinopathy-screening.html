@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validating Diabetic Retinopathy Screening in Practice — Imaduddin Sheikh</title>
+  <meta name="description" content="A case study of retinal screening AI, from validation on retinal photographs to image rejection and referral follow-up in clinics.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/project.css">
+  <link rel="stylesheet" href="assets/template-alignment.css">
+  <style>
+    .detail-header, .detail-wrap { max-width: 1280px; }
+    .detail-hero { max-width: 1000px; }
+    .case-layout { display: grid; grid-template-columns: minmax(245px, 320px) minmax(0, 1fr); grid-template-areas: "paper intro" "paper body"; column-gap: 48px; align-items: start; }
+    .case-intro { grid-area: intro; border: 0; padding-top: 0; }
+    .case-body { grid-area: body; min-width: 0; }
+    .paper-card { grid-area: paper; position: sticky; top: 24px; padding: 20px; border: 1px solid var(--rule); background: #f3f4ed; }
+    .paper-card img { display: block; width: 100%; height: auto; }
+    .paper-card .case-links { margin-bottom: 0; }
+    .study-list { margin: 14px 0 0; }
+    .study-list div { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .study-list dt { color: var(--ink); font-size: 21px; font-weight: 600; }
+    .study-list dd { margin: 3px 0 0; }
+    .detail-section a { text-decoration: underline; text-underline-offset: 3px; }
+    .case-sources { padding-left: 0; }
+    @media (max-width: 800px) {
+      .case-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "paper" "body"; }
+      .paper-card { position: static; margin-bottom: 22px; }
+      .paper-card img { max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="detail-header"><a class="portfolio-name" href="index.html">Imaduddin Sheikh</a><a href="index.html#work">Back to artifacts</a></header>
+  <div class="detail-wrap">
+    <main id="main">
+      <div class="detail-hero">
+        <p class="artifact-number">Artifact 5</p>
+        <p class="field-label">Artifact Title</p>
+        <h1>Validating Diabetic Retinopathy Screening in Practice</h1>
+      </div>
+      <div class="case-layout">
+        <section class="detail-section case-intro">
+          <h2>Introduction</h2>
+          <p class="template-copy">When screening software cannot grade a retinal photograph, the patient still needs a next step. I reviewed three studies of diabetic retinopathy screening and proposed a way to track what happens after an image is rejected or a patient is referred.</p>
+        </section>
+        <aside class="paper-card" aria-label="Study finding and original paper">
+          <img src="assets/retinopathy-screening-preview.png" width="900" height="500" alt="Beede and colleagues reported that the system could not grade 393 of 1,838 images, about 21%, during the first six months of clinic use.">
+          <div class="case-links"><a href="assets/Artifact-5-Retinopathy-Screening.docx" download>Download the full paper (.docx)</a></div>
+        </aside>
+        <div class="case-body">
+          <section class="detail-section">
+            <h2>Artifact Description</h2>
+            <p class="template-copy">My Workshop 5 paper follows Google’s retinal screening research from model development to use in Thai clinics. The studies answer three different questions.</p>
+            <dl class="study-list template-copy">
+              <div><dt>Could the model distinguish disease on clear images?</dt><dd>For referable diabetic retinopathy, Gulshan et al. reported areas under the ROC curve of 0.991 on EyePACS-1 and 0.990 on Messidor-2. Those scores describe how well the model ranked gradable images across possible referral thresholds.</dd></div>
+              <div><dt>Could the clinic get a usable image?</dt><dd>Beede et al. found that 393 of 1,838 images failed the system’s quality check in its first six months of use. Lighting affected image quality, and slow uploads could keep patients waiting.</dd></div>
+              <div><dt>How often did screening detect vision-threatening disease?</dt><dd>In a later nine-site study, Ruamviboonsuk et al. reported 91.4% sensitivity for vision-threatening diabetic retinopathy against a specialist reference. The earlier study used a different disease definition and metric, so the two figures cannot establish a change in performance over time.</dd></div>
+            </dl>
+            <h3>Objective:</h3>
+            <p class="template-copy">Identify what a clinic should check before and after adopting a screening model, including missed disease, unreadable images, and completed referrals.</p>
+            <h3>Process:</h3>
+            <p class="template-copy">I compared how the researchers separated training, tuning, and testing, then looked at which images counted in each evaluation. I used the clinic findings to develop the monitoring plan below.</p>
+            <h3>Tools and Technologies Used:</h3>
+            <p class="template-copy">The researchers used an Inception-v3 convolutional neural network. My work was a review of their published results. I used Google’s guidance on dataset splits and the NIST AI Risk Management Framework to evaluate their approach. The paper’s appendix documents my use of ChatGPT during drafting and review.</p>
+          </section>
+          <section class="detail-section" id="monitoring">
+            <h2>My proposed monitoring plan</h2>
+            <ul class="case-list">
+              <li><strong>Before rollout.</strong> Establish a baseline with local patients and cameras. Check rejection rates and diagnostic errors by clinic, camera, age, and sex.</li>
+              <li><strong>Every week.</strong> Have a clinical lead review rejected images, upload delays, and referral completion. I proposed investigating a rise of five percentage points in image rejection above the local baseline. Each clinic would need to agree on that trigger.</li>
+              <li><strong>Every month and after updates.</strong> Have specialists audit a representative sample, estimate recall and precision with uncertainty, and look for differences across patient groups. Revalidate model updates and keep the previous version available for rollback.</li>
+            </ul>
+          </section>
+          <section class="detail-section">
+            <h2>Value Proposition and Audience</h2>
+            <h3>Personal Value Proposition:</h3>
+            <p class="template-copy">I turn complex workflows and data into reliable, usable software. Here, that means asking who notices a failed screening and how the patient gets back into care.</p>
+            <h3>Target Audience:</h3>
+            <p class="template-copy">Software engineers, quality leads, and technical teams evaluating whether an AI system is ready for use outside a test environment.</p>
+          </section>
+          <section class="detail-section">
+            <h2>Artifact-Specific Value Proposition</h2>
+            <h3>Unique Value:</h3>
+            <p class="template-copy">The paper connects each failure to a decision. For example, repeated rejections on one camera would prompt a review of lighting and image capture before a team considered changing the model.</p>
+            <h3>Relevance:</h3>
+            <p class="template-copy">I would ask the same question about a scientific instrument. If a result is missing, can the team trace what happened and decide what to check next?</p>
+          </section>
+          <section class="detail-section">
+            <h2>Customization for Audience</h2>
+            <h3>Adaptations Made:</h3>
+            <p class="template-copy">I organized the evidence around three questions and grouped the proposed checks by when a team would perform them.</p>
+            <h3>Relevance:</h3>
+            <p class="template-copy">A quality lead can go straight to the monitoring plan. The full paper gives readers the study methods, privacy considerations, and reasoning behind those checks.</p>
+          </section>
+          <section class="detail-section" id="references">
+            <h2>References</h2>
+            <ul class="case-sources">
+              <li>Gulshan et al. (2016). <a href="https://research.google/pubs/development-and-validation-of-a-deep-learning-algorithm-for-detection-of-diabetic-retinopathy-in-retinal-fundus-photographs/">Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs</a>. <i>JAMA</i>.</li>
+              <li>Beede et al. (2020). <a href="https://research.google/pubs/a-human-centered-evaluation-of-a-deep-learning-system-deployed-in-clinics-for-the-detection-of-diabetic-retinopathy/">A human-centered evaluation of a deep learning system deployed in clinics for the detection of diabetic retinopathy</a>. <i>CHI Conference on Human Factors in Computing Systems</i>.</li>
+              <li>Ruamviboonsuk et al. (2022). <a href="https://research.google/pubs/real-time-diabetic-retinopathy-screening-by-deep-learning-in-a-multisite-national-screening-programme-a-prospective-interventional-cohort-study/">Real-time diabetic retinopathy screening by deep learning in a multisite national screening programme</a>. <i>The Lancet Digital Health</i>.</li>
+              <li>Google. <a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Datasets: Dividing the original dataset</a>. <i>Machine Learning Crash Course</i>.</li>
+              <li>Tabassi, E. (2023). <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10">Artificial Intelligence Risk Management Framework (AI RMF 1.0)</a>. National Institute of Standards and Technology.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="detail-footer"><span>Imaduddin Sheikh · AIML-500</span><a href="index.html#work">Back to artifacts</a></footer>
+  </div>
+</body>
+</html>

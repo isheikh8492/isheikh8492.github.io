@@ -18,7 +18,7 @@ The explicit course directions say not to put reflections in the public portfoli
 3. Choosing Between Machine Learning and Deep Learning: machine-learning-vs-deep-learning.html.
 4. Leading Change: Leadership Readiness for AI/ML Adoption: leading-change.html, with the two-page PDF brief and original group report available from its resource card. The private Brightspace reflection is excluded.
 
-The five-artifact requirement applies by the end of the course; only completed coursework is listed.
+5. Validating Diabetic Retinopathy Screening in Practice: diabetic-retinopathy-screening.html, with the original Workshop 5 paper and its AI-use appendix available as a Word download.
 
 ## Maintenance
 
